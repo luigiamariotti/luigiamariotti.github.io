@@ -1,0 +1,130 @@
+/* Variabili e Reset */
+:root {
+  --primary-brand: #004c20; /* */
+  --secondary-brand: #0d6efd;
+  --dark-grey: #212529;
+  --transition-base: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fdfdfd;
+  overflow-x: hidden;
+}
+
+/* Link Portfolio Cliccabile */
+.portfolio-link {
+    text-decoration: none !important;
+    display: block;
+    color: inherit !important;
+}
+
+/* Animazione Fade-In */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Header & Profilo */
+.hero-section {
+  background: radial-gradient(circle at top right, #f8f9fa, #e9ecef);
+}
+
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-wrapper::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--primary-brand);
+  border-radius: 50%;
+  top: -8px;
+  left: -8px;
+  padding: 8px;
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.profile-pic {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  z-index: 2;
+  position: relative;
+}
+
+/* Portfolio Cards */
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+
+.portfolio-card img {
+  transition: transform 0.8s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-card:hover .portfolio-info {
+  opacity: 1;
+}
+
+/* Timeline */
+.timeline-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: var(--transition-base);
+}
+
+.timeline-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.custom-text-primary { color: var(--primary-brand); }
+.custom-footer { border-top: 5px solid var(--primary-brand); }
+
+@media (max-width: 768px) {
+  .display-4 { font-size: 2.5rem; }
+  .portfolio-card { margin-bottom: 20px; }
+}

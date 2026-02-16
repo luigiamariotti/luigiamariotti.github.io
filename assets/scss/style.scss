@@ -1,0 +1,137 @@
+// Variabili Aziendali Custom
+$primary-brand: #004c20; //
+$secondary-brand: #0d6efd;
+$transition-base: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Mixin per l'effetto Hover delle Card
+@mixin hover-lift {
+  transition: $transition-base;
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+}
+
+// Animazioni Custom
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+// Stili Layout Custom
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+.custom-text-primary {
+  color: $primary-brand;
+}
+
+// Stile Link Portfolio
+.portfolio-link {
+    text-decoration: none !important;
+    display: block; // Occupa l'intera colonna
+    color: inherit;
+    
+    &:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+}
+
+// Header & Profilo
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+  
+  &::before { 
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed $primary-brand;
+    border-radius: 50%;
+    top: -8px;
+    left: -8px;
+    padding: 8px;
+    animation: rotate 10s linear infinite;
+  }
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.profile-pic {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  z-index: 2;
+  position: relative;
+}
+
+// Portfolio Cards
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  @include hover-lift;
+  cursor: pointer; // Indica che è cliccabile
+
+  img {
+    transition: transform 0.8s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.1);
+  }
+
+  .portfolio-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover .portfolio-info {
+    opacity: 1;
+  }
+}
+
+// Timeline Custom
+.custom-timeline {
+  .timeline-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    @include hover-lift;
+  }
+}
+
+.custom-footer {
+  border-top: 5px solid $primary-brand;
+}
+
+@media (max-width: 768px) {
+  .display-4 {
+    font-size: 2.5rem;
+  }
+  .portfolio-card {
+    margin-bottom: 20px;
+  }
+}
